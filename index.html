@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Birthday Slideshow Demo</title>
+  <style>
+    body {
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      text-align: center;
+      font-family: 'Arial', sans-serif;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+    .slideshow {
+      max-width: 600px;
+      margin: 40px auto;
+      position: relative;
+      z-index: 2;
+    }
+    .slides {
+      display: none;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      padding: 20px;
+      background: rgba(0,0,0,0.4);
+    }
+    .slides img {
+      max-width: 70%;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 10px;
+      margin: 20px auto;
+      display: block;
+    }
+    .slides button {
+      margin: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #fff;
+      color: #333;
+      cursor: pointer;
+      font-size: 1em;
+      transition: 0.3s;
+    }
+    .slides button:hover {
+      background: #ff0;
+      color: #000;
+    }
+
+    /* Smooth falling confetti */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -10px;
+      border-radius: 50%;
+      animation: fall 5s linear forwards;
+      z-index: 1;
+    }
+    @keyframes fall {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(100vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎉 Happy Birthday Dii 🎉</h1>
+
+  <div class="slideshow">
+    <!-- Slide 1 -->
+    <div class="slides question-slide">
+      <h2>🎂 Happy Birthday to you, Sis 🎂</h2>
+      <p style="font-size:1.5em;">
+        You are the light of my life, my best friend, and the one who makes every day brighter. 💖  
+        Do you want to hear something special from your brother?
+      </p>
+      <button onclick="handleAnswer(true)">Yes</button>
+      <button onclick="handleAnswer(false)">No</button>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slides emotional-slide">
+      <p style="font-size:1.5em;">
+        Sis, you are my strength and my safe place. I may not say it often, but you mean the world to me. 💕
+      </p>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slides beautiful-slide">
+      <p style="font-size:1.5em;">
+        Even if you said no, I want you to know you are the brightest star in my sky, and I’ll always be proud of you. 🌟
+      </p>
+    </div>
+
+    <!-- Slide 4–8: Medium Pictures -->
+    <div class="slides"><img src="WhatsApp-Image-2026-02-19-at-11.21.09-PM.jpg" alt="Memory 1"></div>
+    <div class="slides"><img src="WhatsApp-Image-2026-02-19-at-11.22.04-PM.jpg" alt="Memory 2"></div>
+    <div class="slides"><img src="WhatsApp-Image-2026-02-19-at-11.22.04-PM-_1_.jpg" alt="Memory 3"></div>
+    <div class="slides"><img src="WhatsApp-Image-2026-02-19-at-11.23.41-PM.jpg" alt="Memory 4"></div>
+    <div class="slides"><img src="WhatsApp-Image-2026-02-19-at-11.23.41-PM-_1_.jpg" alt="Memory 5"></div>
+    <div class="slides"><img src="WhatsApp Image 2026-02-20 at 12.17.17 PM.jpg" alt="Memory 6"></div>
+    <div class="slides"><img src="WhatsApp Image 2026-02-20 at 12.17.18 PM.jpg" alt="Memory 7"></div>
+    <div class="slides"><img src="WhatsApp Image 2026-02-20 at 3.47.09 PM.jpg" alt="Memory 8"></div>
+    <div class="slides"><img src="WhatsApp Image 2026-02-20 at 3.47.09 PM (2).jpg" alt="Memory 9"></div>
+    <div class="slides"><img src="WhatsApp Image 2026-02-20 at 3.47.09 PM (1).jpg" alt="Memory 10"></div>
+
+    <!-- Slide 9: Final Closing Message -->
+    <div class="slides final-slide">
+      <h2>🌹 Dii 🌹</h2>
+      <p style="font-size:1.3em; line-height:1.6;">
+        You are truly one of the most amazing people — your kindness, strength, and endless love inspire everyone around you.  
+        You light up every room with your smile, and your caring heart makes life so much brighter.  
+        On your special day, we celebrate not just your birthday, but the wonderful person you are and the countless ways you make the world better.  
+        Cheers to another trip around the sun! ✨  
+        May your year be filled with new adventures, Happy Level Up Day, and to my favorite partner in crime — happy birthday! 💖
+      </p>
+    </div>
+  </div>
+
+  <!-- Background music -->
+  <audio id="music" autoplay loop>
+    <source src="Christina Perri - A Thousand Years [Official Music Video].mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    let slideIndex = 0;
+    let mode = null;
+    let timer = null;
+
+    function showSlides() {
+      let slides = document.getElementsByClassName("slides");
+      for (let i = 0; i < slides.length; i++) slides[i].style.display = "none";
+
+      slideIndex++;
+      if (slideIndex > slides.length) slideIndex = 1;
+
+      if (mode === "no") {
+        slideIndex = 3; // supportive message only
+      }
+
+      slides[slideIndex-1].style.display = "block";
+
+      if (mode === "no") {
+        clearTimeout(timer);
+        return; // stop here
+      }
+
+      // ⏳ If it's the final slide, wait longer (8s instead of 3s)
+      if (slideIndex === slides.length) {
+        timer = setTimeout(showSlides, 8000);
+      } else {
+        timer = setTimeout(showSlides, 3000);
+      }
+    }
+
+    function handleAnswer(answer) {
+      clearTimeout(timer);
+      if (answer) {
+        mode = "yes";
+        slideIndex = 1; // start from emotional line
+        showSlides();
+      } else {
+        mode = "no";
+        slideIndex = 2; // jump to supportive line
+        showSlides();
+      }
+    }
+
+    // Show only the first slide at page load
+    window.onload = () => {
+      let slides = document.getElementsByClassName("slides");
+      for (let i = 0; i < slides.length; i++) slides[i].style.display = "none";
+      slides[0].style.display = "block"; // show question slide only
+    };
+
+    // Smooth falling confetti
+    function createConfetti() {
+      const confetti = document.createElement("div");
+      confetti.className = "confetti";
+      confetti.style.left = Math.random() * window.innerWidth + "px";
+      confetti.style.backgroundColor = ["red","blue","yellow","green","purple","pink"][Math.floor(Math.random()*6)];
+      confetti.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      document.body.appendChild(confetti);
+      setTimeout(() => confetti.remove(), 5000);
+    }
+    setInterval(createConfetti, 200);
+
+    // Music autoplay
+    window.addEventListener("load", () => {
+      const music = document.getElementById("music");
+      music.play().catch(() => {
+        document.body.addEventListener("click", () => music.play(), { once: true });
+      });
+    });
+  </script>
+</body>
+</html>
